@@ -1,0 +1,12 @@
+mkdir /app/Orbit
+cd /app/Orbit
+write Orbit.apk Orbit.apk
+cd /
+set_inode_field /app/Orbit mode 040755
+set_inode_field /app/Orbit uid 0
+set_inode_field /app/Orbit gid 0
+ea_set -f label /app/Orbit security.selinux
+set_inode_field /app/Orbit/Orbit.apk mode 0100644
+set_inode_field /app/Orbit/Orbit.apk uid 0
+set_inode_field /app/Orbit/Orbit.apk gid 0
+ea_set -f label /app/Orbit/Orbit.apk security.selinux

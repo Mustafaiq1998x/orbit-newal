@@ -1,0 +1,50 @@
+{
+  "system": {
+    "bytes": 1227292672,
+    "offset": 1048576,
+    "stock": "79705973dbb92c583c09a809bf9d12771a846fe0941d478773a194a3db5aa88f",
+    "enhanced": "3e060b2fd7795e404e4df869421ecd467eb3f4e701c641951dd2a2ba8c6a467d"
+  },
+  "vendor": {
+    "bytes": 570212352,
+    "offset": 1228931072,
+    "stock": "e2f0fc65f18e9f2137df6c48dffd57c320e6463ab9c11707716646dd33c7fe51",
+    "enhanced": "ec72e205a88c3c9285d302505b176b327bdf34e488a784d8222a0a1e24c6cf62"
+  },
+  "product": {
+    "bytes": 171208704,
+    "offset": 1799356416,
+    "stock": "854b065dd5e5a15a7137e2c097fd45a0ddd28b1ed35584477c490db7988ced1a",
+    "enhanced": "4b7e47bc68c2bd39c5066839178c32d3131647524276b38fdfdd042a56491f66"
+  },
+  "odm": {
+    "bytes": 57896960,
+    "offset": 1971322880,
+    "stock": "45b8f9f331da6d26ee6331464e9bc0d6d60f348ea2b1251afb54c3a13109d2f9",
+    "enhanced": "8fa846b28ec6e5a9871a557b1dcc5b27ac03ac9eca58103bc05a17e5426857e6"
+  },
+  "system_ext": {
+    "bytes": 112050176,
+    "offset": 2030043136,
+    "stock": "4405bd515ef88ce1a491540e08571dbac6a485938f37531434690fe7aecc1d43",
+    "enhanced": "97f2986c85acb0a0a4a7332b6ffdf02e9ecded886fe8b806242610c5db8fad84"
+  },
+  "vendor_dlkm": {
+    "bytes": 17739776,
+    "offset": 2142240768,
+    "stock": "5357344f42f7e0380a2b6b3b60b5291cd1772146ee0a440d48ced276e1065745",
+    "enhanced": "e41f3afbaed931b4993c484a15a160e044a1dcf51829233110ac2cb2510a0a51"
+  },
+  "system_dlkm": {
+    "bytes": 348160,
+    "offset": 2160066560,
+    "stock": "cc765f8668a4622ac919fed8c959e8b36bd7978f13102f4d6604f1d2772748ae",
+    "enhanced": "3ab4c02b6b2cb6a9d9973d49f60125fcb771e2c56458d922fca8c79654968ed5"
+  },
+  "odm_dlkm": {
+    "bytes": 348160,
+    "offset": 2161115136,
+    "stock": "4a85e115aa03fb2539686bf3d575db008818f87d0c7772910a688ecaae541fbb",
+    "enhanced": "321186ea91d1b025898b422656989532409ee7a75bebcb16f4563042d9da30a8"
+  }
+}

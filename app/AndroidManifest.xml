@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.newalcommunity.orbit" android:versionCode="18" android:versionName="1.0">
+<uses-sdk android:minSdkVersion="34" android:targetSdkVersion="34"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+<uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+<uses-feature android:name="android.software.leanback" android:required="false"/>
+<queries>
+<intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent>
+<intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+<intent><action android:name="android.settings.APPLICATION_DEVELOPMENT_SETTINGS"/></intent>
+</queries>
+<application android:label="MSOS ORBIT · Newal Edition" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+<activity android:name="org.newalcommunity.orbit.Orbit" android:directBootAware="true" android:screenOrientation="landscape" android:exported="true" android:launchMode="singleTask">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>
+
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.COMMON_HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+</activity>
+<activity android:name="org.newalcommunity.orbit.Orbit$Player" android:exported="false" android:screenOrientation="landscape"/>
+<activity android:name="org.newalcommunity.orbit.GuestLink" android:exported="false" android:screenOrientation="landscape"/>
+</application></manifest>

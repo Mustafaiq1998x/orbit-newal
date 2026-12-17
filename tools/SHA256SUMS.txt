@@ -1,0 +1,2 @@
+6e2bf6f8cfde537039e2876dc4bd4f400194afdb77002349fa00378fc6eb1b27  Newal-enhanced-PARTITIONS-NOT-OTA.zip
+8e3a6aa29ff77136d6eeb1de3be41fb882bc4c09bbe79362ae951a43eca5e78d  Newal-stock-PARTITIONS-NOT-OTA.zip

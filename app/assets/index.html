@@ -1,0 +1,681 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT — Newal Edition · Orbit</title>
+<style>
+.clock,.daylight bdi{white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+*{box-sizing:border-box}body{margin:0;background:#0c0f15;color:#f4f5f7;font:15px Tahoma,Arial,sans-serif}button,select{font:inherit;color:inherit;border:none;background:none;cursor:pointer}button{transition:transform .14s,background-color .14s}button:hover{filter:brightness(1.2)}button:focus-visible,select:focus-visible,.over{outline:3px solid #81eada;outline-offset:3px;z-index:4}button:active{transform:scale(.96)}main{width:min(94vw,1440px);margin:auto;padding:16px 0 28px}header,footer,nav,.spread,.line{display:flex;align-items:center;gap:12px}header,footer,.spread{justify-content:space-between}header{margin:0 0 14px;flex-wrap:wrap}.hint,footer{color:#acb5c5;font-size:13px}small{font-size:.77em}.brand{direction:ltr;font:bold 1.2em Arial;letter-spacing:-.045em;display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}.brand i{display:inline-block;width:1.48em;height:1.35em;background:currentColor;clip-path:polygon(0% 95%,0% 4%,26% 4%,50% 50%,74% 4%,100% 4%,100% 95%,78% 95%,78% 42%,50% 93%,22% 42%,22% 95%)}.brand small{font:normal .52em Arial;letter-spacing:.11em;text-transform:uppercase;opacity:.78;display:block;margin-top:.16em}nav{flex-wrap:wrap;gap:5px}nav button,.control{padding:9px 14px;border-radius:9px;background:#1c2330}nav button[aria-pressed=true],.go{background:#9af2d5;color:#0e2626}#screen{container-type:inline-size;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;isolation:isolate;background:#10161f;box-shadow:0 18px 50px #0004}#screen:fullscreen{width:100vw;height:100vh;border-radius:0}#scene,#saver{position:absolute;inset:0;overflow:hidden;font-size:1.55cqw}#scene{--fg:#fff;--shade:#142030;--f:#91fadc;color:var(--fg);background:var(--base,#0b1622);padding:3cqw 4cqw}#scene button{background:var(--shade);border-radius:.68em;display:flex;align-items:center;justify-content:center;gap:.48em;position:relative;min-width:0;padding:.7em .9em}#scene button:focus,#scene button.over{outline:.17em solid var(--f);outline-offset:.14em;transform:scale(1.045);z-index:3}#scene .line{gap:1.1em}.spread{gap:.75em}.top{height:3.4cqw;margin-bottom:2.5cqw}.top .brand{margin-left:auto}.top .clock{direction:ltr;font:bold 1em Arial;letter-spacing:.02em}.top button{padding:.54em!important;font-size:.86em}.top .weather{font-size:.87em;opacity:.85}h1,h2,p{margin:0}h1{font-size:2.6em;line-height:1.24;letter-spacing:-.03em}h2{font-size:1.08em;margin:1.55cqw 0 1.1cqw}p{font-size:.91em;line-height:1.6;opacity:.8}.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.stage{position:relative;isolation:isolate;overflow:hidden;border-radius:1.3em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.7em;padding:2.3em;background:#173349}.stage:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 12%,#0c0f1988 57%,#0c1223ed)}#scene .light{background:var(--f);color:#091a27;font-weight:bold;font-size:.92em}#scene .focus{background:#fbfaf5;color:#141722;font-weight:bold}#scene .icon{height:1.75em;width:1.75em;flex:none}.grid{display:grid;gap:1.2cqw;grid-template-columns:repeat(6,1fr)}#scene .tile{height:7.6cqw;flex-flow:column;gap:.42em;font-weight:600;font-size:.92em;background:var(--tile,var(--shade));color:var(--ink,inherit)}.tile b{font:bold 1.45em Arial}#scene .src{font:600 .94em Arial,Tahoma;height:4.55cqw;white-space:nowrap}.src .icon{max-height:1.24em;opacity:.84}.dock{display:flex;gap:1cqw}.dock button{flex:1;white-space:nowrap;font-size:.91em}.hero1{height:23.8cqw}.tag{font-size:.77em;letter-spacing:.12em;color:var(--f);font-weight:bold}.cinema{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c0d14 8%,#100d1675 45%,transparent 80%),linear-gradient(90deg,transparent 38%,#180c19c9)}.cinecopy{margin-top:9cqw;display:grid;gap:1cqw;justify-items:start}.cinecopy h1{font-size:3.75em;font-weight:500}.cinebottom{position:absolute;bottom:3cqw;left:4cqw;right:4cqw}.cinebottom .grid{margin-top:1.25cqw}.rail{position:absolute;top:0;bottom:0;right:0;background:#0b1c25;color:#e8fffc;padding:3.5cqw 1.9cqw;width:20.5cqw;display:flex;flex-direction:column;gap:1cqw}.rail .brand{margin-bottom:2cqw;font-size:1.06em}#scene .rail button{justify-content:flex-start;font-size:.96em;color:white;background:#19343e}.rail .icon{width:1.3em!important}.channels{margin-right:19.8cqw}.channels .stage{height:26cqw}.channels .grid{grid-template-columns:repeat(3,1fr)}#scene .channels .src{font-size:1.14em;height:6.5cqw}.day{display:grid;grid-template-columns:1.65fr 1fr 1fr;grid-template-rows:10.5cqw 10.5cqw;gap:1.35cqw}.day>div{border-radius:1.1em}.day .stage{grid-row:span 2;color:white}.day .clock{font:normal 3.7em Arial;letter-spacing:-.06em}#scene .day button{font-size:1.13em;justify-content:space-between;padding:1.25em;font-weight:bold}.slim{display:grid;grid-template-columns:repeat(5,1fr);gap:1.45cqw;margin:3.5cqw 0 3cqw}#scene .slim button{height:12.35cqw;gap:.88em;border:1px solid #ffffff13}#scene .slim .icon{height:2.65em;width:2.65em}footer{margin-top:17px;flex-wrap:wrap}#desc{color:#d6dce5}#pad{margin-top:14px;display:flex;gap:7px;flex-wrap:wrap}.control{font-size:14px}.control[aria-pressed=true]{background:#6445ac}dialog{background:#18202d;color:#f8f9ff;border:1px solid #586078;border-radius:20px;padding:26px;width:min(490px,93vw);max-height:92vh}dialog::backdrop{background:#02040ccb}dialog p{margin:14px 0;white-space:pre-line}dialog label{display:flex;justify-content:space-between;align-items:center;margin:13px 0;gap:10px}dialog select{background:#27364c;padding:9px;border-radius:7px;max-width:65%}dialog button{margin:5px}dialog h2{font-size:1.38em}#arrow{position:absolute;width:2.2cqw;height:2.8cqw;background:white;clip-path:polygon(0 0,100% 65%,53% 68%,25% 100%);filter:drop-shadow(0 0 5px black);pointer-events:none;z-index:7}#saver{background:black;color:white;z-index:9;isolation:isolate}#saver .timebox{position:absolute;text-shadow:0 .1em .8em #000a}#saver .clock{font:300 6em Arial;letter-spacing:-.05em;direction:ltr}#saver p{font-size:1.2em}#saver .art{opacity:.88}#notice{font-size:13px;color:#a4b0c4;line-height:1.7;margin-top:13px}.onlyfull{display:none}#screen:fullscreen .onlyfull{display:block}#screen:fullscreen #scene{max-height:100vh;aspect-ratio:16/9;margin:auto}#screen:fullscreen{max-width:177.7778vh;margin:auto}
+@media(max-width:800px){header{gap:8px}nav{order:3;width:100%;justify-content:center}nav button,.control{font-size:12px;padding:7px 9px}#screen{border-radius:8px}footer{margin-top:12px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+#scene{isolation:isolate}.cinema:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100e18 0%,transparent 48%),linear-gradient(90deg,transparent 32%,#180c19a8)}
+#scene .channels .stage{color:#fff}#scene .day .stage{padding:1.65em}
+#scene .rail button{height:5.4cqw}
+@media(max-width:760px){#scene button:focus{outline-offset:.08em}}
+body{background:#060b15}#screen{background:#030814;box-shadow:0 10px 50px #0008}#scene{--f:#94e7ff;--shade:#111e34;background:linear-gradient(130deg,#091328,#030810 75%);padding:2cqw 4.1cqw;color:#f1f6ff}#scene .top{height:3.5cqw;margin:0 0 1.2cqw}#scene .brand{font-size:1.25em}.top .brand i{color:#89d7f9}.top .clock{font:500 1.16em Arial;letter-spacing:.03em}.top small{color:#adbed6}.top .line{gap:.75em!important}#scene .top button{background:#ffffff09;border:1px solid #ffffff20;font-size:.77em;gap:.6em;padding:.5em .8em!important}#scene .top .icon{width:1.35em;height:1.35em}.observatory{direction:ltr;display:flex;align-items:center;gap:.9em;color:#a7c1db;font:normal .66em Arial;letter-spacing:.18em}.observatory:before{content:'';width:.63em;height:.63em;border-radius:50%;background:#9feafc;box-shadow:0 0 12px #5ab5fc}
+#scene h2{font-size:1em;margin:1.24cqw 0 1.03cqw;font-weight:600;color:#e2ecfc}#scene .src{background:#111d30;height:4.1cqw;border:1px solid #9bb8ed22;font-size:.88em;border-radius:.8em;color:#dce6f5}#scene .src .icon{color:#98c9fb}#scene .tile{height:6.7cqw;border-radius:.83em;box-shadow:inset 0 0 0 1px #ffffff15;background:linear-gradient(125deg,#ffffff19,#0001),var(--tile);font-size:.87em;gap:.28em}#scene .tile .icon{height:2em;width:2em}#scene .tile[data-do=nf]{--tile:#17131e!important}#scene .tile[data-do=yt]{--tile:#ba1026!important}
+.panelSky{height:26.6cqw;position:relative;overflow:hidden;border-radius:1.25em;background:#020611;isolation:isolate;box-shadow:0 0 0 1px #9bcaff26}
+.panelSky:after,.spaceFilm:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 27%,#0309172b 38%,#071226f5 68%,#111d38 105%)}
+.skyPic{position:absolute;inset:0 auto 0 0;width:76%;height:100%;object-fit:cover;object-position:48% 44%;z-index:-2}
+.earth .skyPic{width:32%;left:9%;height:100%;object-fit:contain;mix-blend-mode:screen}
+.saturn .skyPic{width:59%;object-fit:contain;mix-blend-mode:screen}.ring .skyPic{object-position:47% 52%;width:59%}.m51 .skyPic{width:63%;object-position:50% 45%}
+.starbase{position:absolute;z-index:-4;inset:0;background:radial-gradient(ellipse at 23% 45%,#11223d,transparent 48%),linear-gradient(100deg,#030611,#0d1c39)}
+.starbase svg{width:100%;height:100%;display:block}.earth .starbase{background:radial-gradient(circle at 25% 50%,#000 0 16%,#081327 20%,#030713 39%,#0b1932)}
+.earth .orbit{position:absolute;left:25%;top:50%;transform:translate(-50%,-50%) rotate(-20deg);width:46%;height:95%;border-radius:100%;border:1px solid #6199cd50;z-index:-3}.orbit:before,.orbit:after{content:'';position:absolute;left:2.6%;top:31%;background:#addefe;width:.45em;height:.45em;border-radius:100%;box-shadow:0 0 12px #56cdff}.orbit:after{left:94%;top:73%;width:.3em;height:.3em}
+.skyCopy{position:absolute;right:4%;width:46%;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;gap:.65em;text-align:right;align-items:flex-start}
+.skyCopy h1{font-size:2.24em;line-height:1.31}.eyebrow{direction:ltr;font:bold .74em Arial;color:#96ddff;letter-spacing:.15em}.skyCopy p{font-size:.95em;color:#d6e6ff;opacity:1;line-height:1.55}.metrics{display:flex;align-items:center;gap:1em;font:.78em Arial;color:#b5c7dd;letter-spacing:.05em;direction:ltr}.metrics b{color:#f1f8ff}.skyCopy .line{gap:.75em!important;margin-top:.4em}#scene .skyCopy button{background:#ffffff10;border:1px solid #c7eaff30;font-size:.87em;padding:.8em 1.3em}#scene .skyCopy .light{background:#c9efff;color:#0b2037}.skyCopy .icon{width:1.3em!important;height:1.3em!important}
+.voyage{position:absolute;bottom:0;left:0;display:flex;direction:ltr;align-items:center;gap:.5em;padding:1em 1.2em;background:radial-gradient(ellipse at left bottom,#0009,transparent 76%)}
+#scene .voyage button{border:1px solid #e5f5ff42;border-radius:50%;width:2em;height:2em;padding:0;font:normal 1em Arial;background:#0c1529ae}.voyage span{font:.66em Arial;letter-spacing:.12em}.voyage .track{width:4em;height:2px;background:#fff4}.track i{height:100%;background:#b9eaff;display:block}.eyebrow b{font-weight:400;letter-spacing:.05em;color:#c7d6f0}
+#saver{cursor:pointer}.spaceFilm{position:absolute;inset:0;isolation:isolate;background:black}.spaceFilm .skyPic{width:100%;height:100%;object-fit:cover}.spaceFilm.earth .skyPic{left:0;width:63%;object-fit:contain}.spaceFilm.saturn .skyPic{object-fit:contain}.spaceFilm.ring .skyPic,.spaceFilm.m51 .skyPic{width:81%;object-position:left center}.spaceFilm.pillars2 .skyPic{object-position:center 43%}.spaceFilm:after{background:linear-gradient(270deg,#020611db,transparent 49%),linear-gradient(0deg,#03070ecf,transparent 38%)}.spaceFilm.earth .starbase{background:radial-gradient(circle at 31% 50%,black 0 28%,#050a16 33%,#010817 53%,#0e1e3c)}.spaceFilm .timebox{right:6%;top:13%;text-align:right}.spaceFilm .timebox .clock{font:300 4.8em Arial!important}.spaceFilm .timebox p{font-size:.97em!important}.spcaption{position:absolute;right:6%;bottom:9%;max-width:44%;text-shadow:0 2px 6px black}.spcaption h1{font-size:2em;margin:.33em 0}.spcaption .metrics{justify-content:flex-end}.spcaption p{opacity:.95;margin:0 0 .55em}.spcredit{position:absolute;bottom:3.2%;left:4%;font:.59em Arial;max-width:82%;direction:ltr;opacity:.85}.clean:after{display:none}.clean .spcaption,.clean .timebox,.clean .spcredit{display:none}.clean .skyPic,.clean.earth .skyPic,.clean.ring .skyPic,.clean.m51 .skyPic{width:100%;height:100%;left:0;object-fit:contain;object-position:center;mix-blend-mode:normal}.clean .starbase{display:none}
+dialog{background:#0d192e;border-color:#83bbef45;width:min(590px,94vw);color:#e8f5ff}dialog a{color:#99e8ff}dialog .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:.48em;margin:1.2em auto}dialog .catalog button{background:#172842;color:#eff8ff;font-size:.9em;border-radius:10px;padding:.46em}dialog .catalog img{width:100%;height:9vh;object-fit:cover;border-radius:6px;margin-bottom:.3em}dialog .catalog .globe img{object-fit:contain;background:black}dialog .catalog .chosen{outline:2px solid #9cddff}dialog .caption{direction:ltr;color:#adbed6;font:.88em Arial;margin:1em 0}.control.go,nav button[aria-pressed=true]{background:#b8e6ff;color:#051730}#screen:fullscreen{background:#02050c}
+@media(max-width:780px){.observatory,.top small:not(.brand small){display:none}.skyCopy{gap:.45em}#scene .skyCopy button{padding:.55em .75em}.skyCopy h1{font-size:2em}.skyCopy p{font-size:.85em}dialog .catalog{gap:0}}
+
+.earth .skyPic{mix-blend-mode:normal;mask-image:radial-gradient(circle closest-side,#000 81%,transparent 97%)}.spaceFilm.earth .skyPic{clip-path:none;mask-image:radial-gradient(circle closest-side,#000 81%,transparent 97%)}.clean.earth .skyPic{mask-image:none}.spcaption .eyebrow{text-align:right}.earth .spcaption{max-width:38%}.spcaption p,.skyCopy p{text-wrap:balance}.top .observatory{margin-inline:auto}.voyage .track{width:2em}.voyage{padding:.7em .9em}.skyCopy .metrics{white-space:pre}
+
+#scene .top .climate,.timebox .climate{display:flex;align-items:center;gap:.52em;white-space:nowrap;color:#e3f5ff}#scene .top .climate{margin-inline-start:1em;border-color:#89d7f94a;background:#72c7ff10;border-radius:2em}.symbol{font:1.44em "Segoe UI Emoji",sans-serif}.timebox .climate{font-size:.93em;justify-content:flex-start;text-shadow:0 2px 5px black}.earthState{display:inline-block;margin-left:1em;background:#61d6c61a;border-radius:2em;padding:.32em .9em;color:#89eddd!important;direction:rtl;letter-spacing:0!important}.top{gap:.6em}#scene .skyCopy [data-do=refreshEarth]{color:#a9e4ff}#forecast{margin:1em 0}#scene .skyCopy button{padding-inline:1em}.top .observatory{letter-spacing:.08em}
+@media(max-width:980px){.observatory{display:none}#scene .top .climate{margin-inline-start:auto}}
+</style>
+<main><header><div class="brand"><i></i><div>ORBIT<small>Newal Edition</small></div></div><nav id="tabs"></nav><button class="control" id="full">ملء الشاشة ⛶</button></header>
+<div id="screen"><div id="scene"></div><div id="arrow" hidden></div><div id="saver" hidden></div><dialog id="dialog"></dialog></div>
+<footer><strong id="desc"></strong><span class="hint">الأسهم للتنقّل · Enter للاختيار · Esc للرجوع · 1–5 للواجهات</span></footer>
+<div id="pad"></div><div id="notice">معاينة محلية على الحاسبة · الطقس توضيحي · الاختصارات تحاكي الريموت ولا تفتح خدمات مدفوعة أو تغيّر إعدادات التلفزيون.</div></main>
+<style>#scene .top [data-do=connections]{border-radius:3em;direction:ltr;display:flex;gap:.8em;align-items:center;font:500 .74em Arial}#scene .top [data-do=connections] i{font-style:normal;color:#92a3bd;display:flex;align-items:center;gap:.35em}#scene .top [data-do=connections] .on{color:#98e5ff}#scene .top [data-do=connections] svg{height:1.35em;width:1.35em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}#scene .top [data-do=connections] em{width:.5em;height:.5em;border-radius:50%;background:#8992ac}#scene .top .observatory{display:none}.top .brand{margin-inline-end:auto}.top .climate{margin-inline-start:0!important}.top .line{margin-inline-start:auto}#scene .top{gap:1em}.sourceNote{font-size:.7em;color:#9bc5da;font-weight:400;margin-inline-start:1.2em}
+body.tv header,body.tv footer,body.tv #pad,body.tv #notice{display:none}body.tv main{width:100%;padding:0}body.tv #screen{border-radius:0;position:absolute;inset:0;margin:auto;width:min(100vw,177.77vh)}body.tv{overflow:hidden}body.tv button:focus{outline:3px solid #92e3ff;outline-offset:3px}body.tv #scene{font-family:Arial,sans-serif}
+
+.meter{margin:1.25em 0;color:#d7eafc}.meter bdi{float:left;color:#9de3ff}.meter progress{display:block;margin-top:.55em;width:100%;height:.65em;accent-color:#76d7ff}#scene .skyCopy .line{gap:.5em!important}#scene .skyCopy button{padding-inline:.78em;font-size:.82em;white-space:nowrap}#scene .top .brand{flex:none}
+
+#scene .top [data-do=connections]{font-weight:bold;font-size:.84em;background:#092137;border:1px solid #4c7898}.bars{display:inline-flex;align-items:flex-end;gap:.15em;height:1.1em;margin-right:.24em}.bars span{background:currentColor;width:.26em;border-radius:2px}.on .bars{color:#73ebbe}.thermo,.stats{display:flex;justify-content:space-between;gap:.6em;background:#142d45;color:#97e7ff;border-radius:.75em;padding:.85em}.stats>div{flex:1}.stats bdi{display:block;font-weight:bold;font-size:1.1em;color:#fff;margin-top:.4em}.spark{direction:ltr;display:flex;align-items:end;gap:.3em;height:36px;margin:.45em 0}.spark span{width:7%;background:#64eebf;border-radius:3px}.heatFlag{color:#ffcc80;font-size:.7em}#vitals small{color:#adc6df}#networkInfo .thermo{margin-bottom:.45em}#scene .top{gap:.7em}
+
+.wx{width:1.32em;height:1.32em;display:inline-block;vertical-align:middle;flex-shrink:0}.week .wx{width:1.28em;height:1.28em}.symbol{line-height:1}#socChip:not([hidden]){float:left;display:inline-flex;align-items:center;gap:.42em;color:#a8e7ff;font-size:.82em;font-weight:400}#socChip bdi,#socVal{color:#ecfaff;font-variant-numeric:tabular-nums}#socVal{font-size:1.3em;font-weight:bold}
+
+body.tv button{transition:none!important}body.tv button:hover{filter:none}body.tv #scene button:focus,body.tv button.over{transform:none!important;outline:3px solid var(--orbit);outline-offset:2px}
+</style><style>dialog:has(#universe),dialog:has(#forecast){width:min(82vw,940px);max-height:94vh;font-size:clamp(13px,1.22vw,19px)}dialog:has(#universe) h2{font:600 1.7em Arial;color:var(--orbit);direction:ltr;text-align:right;margin:.4em 0}.cosmos{display:grid;grid-template-columns:2fr 1fr;gap:1em;direction:ltr;margin:1em 0}.dailySky,.moonCard{height:30vh;position:relative;border-radius:1.05em;overflow:hidden;background:radial-gradient(ellipse at top,#213958,#0a1223)}.dailySky img{width:100%;height:100%;object-fit:cover}.dailySky div{position:absolute;inset:auto 0 0;padding:2em 1.3em 1em;background:linear-gradient(transparent,#020610ed)}.dailySky strong,.moonCard strong{display:block;font-size:1.23em;color:white}.moonCard{display:flex;gap:.35em;flex-direction:column;align-items:center;justify-content:center;direction:rtl}.phase{font:9vh/1.1 'Segoe UI Emoji',sans-serif}.daylight,.week,.skyNav{display:flex;justify-content:space-between;gap:.45em;margin:.6em 0}.daylight{width:93%;justify-content:space-around;font-size:.94em;color:var(--orbit)}.daylight bdi,.week bdi{display:block;text-align:center}.week div{background:#162940;border-radius:.7em;flex:1;padding:.5em .18em;text-align:center}.week span{display:block;font-size:1.42em;margin:.14em 0}.week bdi:last-child{color:#90b5d5}.week strong{font-size:.83em}.skyNav{flex-wrap:wrap}.skyNav button{flex:auto;margin:.2em!important}.quick{display:grid;grid-template-columns:1fr 1fr}.quick button{padding:.58em!important}.quick button:first-child,.control.go,#scene .skyCopy .light{background:var(--orbit);color:#071226}body.tv button:focus{outline-color:var(--orbit)}#scene .eyebrow,.top .brand i{color:var(--orbit)}#scene .skyCopy button[data-do=space]{font:bold .8em Arial;padding:.95em .88em}#scene .skyCopy button{font-size:.78em}#scene .skyCopy .line{gap:.52em!important}dialog:has(#universe)>small{display:none}
+
+body.tv #screen{box-shadow:none!important;border-radius:0!important;isolation:auto}
+body.tv #scene button:focus{z-index:auto;filter:none!important}
+body.tv #scene .panelSky{contain:paint}
+body.tv #scene .tile{box-shadow:none}
+body.tv #scene button:focus{outline:none!important}
+.spaceFilm{contain:layout paint;will-change:opacity}body.tv #screen:has(#saver:not([hidden])) #scene{visibility:hidden}</style><script>
+const onTV=true;document.body.classList.add('tv');
+let net=null,paused=false,clockTick,syncTick,focusKey='';
+function thumbnail(a){return a.image.startsWith('https://appassets.androidplatform.net/')?a.image.replace('.net/','.net/mini-'):a.image}
+function rememberFocus(){if(!dialog.open)focusKey=document.activeElement?.dataset.do||''}
+function restoreFocus(){
+ if(dialog.open||!saver.hidden)return;
+ const b=[...scene.querySelectorAll('button')].find(x=>x.dataset.do===focusKey);
+ if(b)b.focus({preventScroll:true});focusKey=''
+}
+function changeSelect(e){
+ const el=e.target,step={ArrowLeft:1,ArrowRight:-1}[e.key];
+ if(step){e.preventDefault();el.selectedIndex=(el.selectedIndex+step+el.options.length)%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));return true}
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return false;
+ e.preventDefault();
+ const fields=[...dialog.querySelectorAll('select,button')];
+ fields[(fields.indexOf(el)+(e.key==='ArrowUp'?-1:1)+fields.length)%fields.length].focus();return true
+}
+let homeLayout=null;
+function refreshLayout(){homeLayout=null}
+const gridChanges=new MutationObserver(refreshLayout);
+function observeGrid(){
+ gridChanges.observe(scene,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class','style','disabled']});
+ window.addEventListener('resize',refreshLayout);
+ window.addEventListener('scroll',refreshLayout,true);
+ scene.addEventListener('load',refreshLayout,true);
+ if(document.fonts)document.fonts.addEventListener('loadingdone',refreshLayout);
+ if(window.ResizeObserver)new ResizeObserver(refreshLayout).observe(scene)
+}
+function focusMap(root){
+ const cache=onTV&&root===scene;
+ if(cache&&gridChanges.takeRecords().length)refreshLayout();
+ if(cache&&homeLayout)return homeLayout;
+ const arr=[...root.querySelectorAll('button,select')],positions=new Map();
+ for(const b of arr){
+  const r=b.getBoundingClientRect();positions.set(b,[r.x+r.width/2,r.y+r.height/2])
+ }
+ const map={arr,positions};if(cache)homeLayout=map;return map
+}
+let networkStart;
+function deferLive(){
+ clearTimeout(networkStart);
+ networkStart=setTimeout(()=>{if(navigator.onLine!==false)syncLive()},4500)
+}
+function runTimers(){
+ clearTimeout(clockTick);clearInterval(syncTick);
+ if(paused)return;
+ const tick=()=>{if(paused)return;updateClock();clockTick=setTimeout(tick,60050-Date.now()%60000)};
+ tick();syncTick=setInterval(()=>syncLive(),300000)
+}
+function orbitPause(){stopSlides();
+ paused=true;clearTimeout(networkStart);clearTimeout(healthTimer);clearTimeout(timer);clearTimeout(clockTick);[frame,playId,syncTick].forEach(clearInterval)
+}
+document.addEventListener('visibilitychange',()=>document.hidden?orbitPause():orbitResume());
+let healthTimer,historyCpu=[],heat=-1;
+const heatLabels=['حرارة الشريحة · SoC','تقييد خفيف','تقييد متوسط','تقييد شديد','حرارة حرجة','طوارئ حرارية','حالة إيقاف حراري'];
+function socUpdate(milli){hiddenTemp=milli;if(!saver.hidden)return;
+ const ok=Number.isFinite(milli)&&milli>=1000&&milli<=150000;
+ const label=ok?(milli/1000).toFixed(1)+' °C':'الدرجة غير متاحة';
+ if($('socVal')&&$('socVal').textContent!==label)$('socVal').textContent=label;
+ if($('socChip')){$('socChip').hidden=!ok;if($('socLabel').textContent!==(ok?label:''))$('socLabel').textContent=ok?label:''}
+}
+function thermalUpdate(state){
+ heat=state;
+ const badge=document.querySelector('.heatFlag');
+ if(badge){badge.hidden=state<2;badge.textContent=state>=2?'⚠ '+heatLabels[state]:''}
+ if($('thermal'))$('thermal').textContent=heatLabels[state]||'الحالة غير متاحة'
+}
+function healthPage(free,total,diskFree,diskTotal,low,status=-1,cpu=-1,heap=-1,temp=-1,elapsed=-1,sample=false){
+ if(sample&&(!dialog.open||!$('vitals')||paused))return;
+ if(!sample){
+  historyCpu=[];
+  openBox('حالة التلفزيون','<div id="vitals"></div>'+button('health','تحديث','control go')+button('installed','تطبيقاتي','control')+button('manage','إدارة التطبيقات','control')+button('care','مساعد التلفزيون','control'))
+ }
+ clearTimeout(healthTimer);
+ if(cpu>=0){historyCpu.push(cpu);if(historyCpu.length>12)historyCpu.shift()}
+ const meter=(name,f,t)=>'<section class="meter">'+name+'<bdi>'+f+' / '+t+' MiB</bdi><progress max="'+t+'" value="'+f+'"></progress></section>';
+ $('vitals').innerHTML='<div class="thermo"><strong id="thermal"></strong><bdi id="socVal">'+(temp>=1?temp.toFixed(1)+' °C':'الدرجة غير متاحة')+'</bdi></div>'+
+ meter('الذاكرة المتاحة',free,total)+meter('التخزين المتاح',diskFree,diskTotal)+
+ '<div class="stats"><div>معالج ORBIT<bdi>'+(cpu<0?'بانتظار العينة':cpu+'%')+'</bdi></div><div>ذاكرة Java<bdi>'+(heap<0?'—':heap+' MiB')+'</bdi></div><div>وقت التشغيل<bdi>'+(elapsed<0?'—':Math.floor(elapsed/60)+' h '+elapsed%60+' min')+'</bdi></div></div>'+
+ '<div class="spark">'+historyCpu.map(v=>'<span style="height:'+Math.max(4,Math.min(100,v))+'%"></span>').join('')+'</div><small>حمل عملية التطبيق بمقياس نواة واحدة · عينة كل 5 ثوانٍ</small><p>'+(low?'تحذير من أندرويد بانخفاض الذاكرة.':'')+(diskFree<300?' المساحة المتاحة أقل من 300 MiB.':'')+'</p>';
+ thermalUpdate(status);
+ if(onTV)healthTimer=setTimeout(()=>{if(dialog.open&&$('vitals')&&!paused&&!document.hidden)location.href='orbit://sample'},5000)
+}
+function netDetails(n){
+ const level=['ضعيفة جداً','ضعيفة','متوسطة','جيدة','قوية'][n.b];
+ return '<p>واي فاي　'+(n.w?'متصل '+(level?' · '+level+' <bdi>'+n.b+'/4</bdi>':' · القوة غير متاحة'):'غير متصل')+'</p>'+(n.w?'<div class="thermo"><bdi>'+(n.db<0?n.db+' dBm':'—')+'</bdi><bdi>'+(n.speed>0?n.speed+' Mbps':'—')+'</bdi><bdi>'+(n.freq>0?n.freq+' MHz':'—')+'</bdi></div><small>قوة الإشارة · سرعة الربط المحلية · التردد</small>':'')+'<p>LAN　'+(n.l?'متصل':'غير متصل')+'</p><p>'+(n.v?'أندرويد تحقّق من الإنترنت':'لم يتحقّق أندرويد من الإنترنت')+'</p>'
+}
+function netStatus(w,l,v,b,db=0,speed=0,freq=0){
+ net={w,l,v,b,db,speed,freq};
+ if($('networkInfo'))$('networkInfo').innerHTML=netDetails(net);
+ const a=scene.querySelector('[data-do=connections]');
+ if(!a)return;
+ const wifi='<span class="bars">'+[1,2,3,4].map(i=>'<span style="height:'+(i*21+16)+'%;opacity:'+(w&&i<=b?1:.23)+'"></span>').join('')+'</span>';
+ a.innerHTML='<i class="'+(w?'on':'')+'">'+wifi+' Wi-Fi '+(w?(b<0?'?':b+'/4'):'×')+'</i><i class="'+(l?'on':'')+'">▣ LAN</i><em style="background:'+(v?'#71eac4':'#ffb562')+'"></em>';
+ a.title=v?'إنترنت متصل':'الإنترنت غير مؤكّد';
+ a.setAttribute('aria-label',a.innerText+' '+a.title)
+}
+
+function networkPage(){
+ const n=net;
+ openBox('الشبكة','<div id="networkInfo">'+(n&&onTV?netDetails(n):'<p>حالة الواي فاي وLAN تظهر على التلفزيون عند تشغيل التطبيق.</p>')+'</div>'+(onTV?button('guestlink','فحص اتصال ADB','control go')+button('wifi','إعدادات Wi-Fi','control go')+button('settings','إعدادات النظام','control'):''))
+}
+let dailyShot=null,dailyLoading=false,orbitTheme=Number(getLocal('accent'))||0;
+const themes=['#a3e7ff','#95f4d1','#ffcf85','#dfb8ff'];
+function applyColor(){document.documentElement.style.setProperty('--orbit',themes[orbitTheme]||themes[0])}
+function lunar(ms=Date.now()){
+ const f=(((ms-Date.UTC(2000,0,6,18,14))/86400000/29.530588)%1+1)%1;
+ const i=Math.round(f*8)%8;
+ return {label:['محاق','هلال متزايد','تربيع أول','أحدب متزايد','بدر','أحدب متناقص','تربيع أخير','هلال متناقص'][i],glyph:['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'][i],light:Math.round(50*(1-Math.cos(f*2*Math.PI)))}
+}
+function datesAtHome(){return new Date(Date.now()+10800000).toISOString().slice(0,10)}
+function week(){
+ const d=weather?.daily;
+ if(!d?.time?.length||!['time','temperature_2m_max','temperature_2m_min','weather_code'].every(k=>Array.isArray(d[k])))return '<p>تحتاج التوقعات اتصالاً بالإنترنت.</p>';
+ const lines=d.time.map((t,i)=>{
+  if(!/^\d{4}-\d\d-\d\d$/.test(t))return '';
+  const code=d.weather_code[i],glyph=skySymbol(code,true)[0];
+  const degree=x=>Number.isFinite(x)?Math.round(x)+'°':'—';
+  return '<div><strong>'+new Date(t+'T12:00:00Z').toLocaleDateString('ar-IQ',{weekday:'short',day:'numeric',timeZone:'Asia/Baghdad'})+'</strong><span>'+glyph+'</span><bdi>'+degree(d.temperature_2m_max[i])+'</bdi><bdi>'+degree(d.temperature_2m_min[i])+'</bdi></div>'
+ }).join('');
+ return '<div class="week">'+lines+'</div><small>العظمى والصغرى بالدرجة المئوية · '+(datesAtHome()===d.time[0]?'توقيت العراق':'توقعات محفوظة')+' · Open-Meteo</small>'
+}
+function daylight(){
+ const d=weather?.daily,i=d?.time?.indexOf(datesAtHome())??-1;
+ const fmt=value=>typeof value==='string'&&/T\d\d:\d\d$/.test(value)?format12(Number(value.slice(-5,-3)),Number(value.slice(-2))):'—';
+ return '<div class="daylight"><span>الشروق <bdi>'+fmt(d?.sunrise?.[i])+'</bdi></span><span>الغروب <bdi>'+fmt(d?.sunset?.[i])+'</bdi></span></div>'
+}
+function center(){
+ const moon=lunar();
+ openBox('Space Center','<div id="universe"><div class="cosmos"><div class="dailySky"><img id="astroPic" alt="" src="'+atlas[1].image+'"><div><small id="skyTag">WEBB · من الأرشيف</small><strong id="astroTitle">حوافّ كونية</strong></div></div><div class="moonCard"><div class="phase">'+moon.glyph+'</div><strong>'+moon.label+'</strong><small>إضاءة تقديرية '+moon.light+'٪</small><div id="solar">'+daylight()+'</div></div></div><div id="skyWeek">'+conditions()+week()+'</div><div class="skyNav">'+button('apod','صورة ناسا اليومية','control go')+button('spin','دوران الأرض','control')+button('album','المعرض','control')+button('sun','المدينة والطقس','control')+button('save','شاشة التوقف','control')+'</div></div>');
+ getDaily()
+}
+function renderDaily(){
+ if(!$('astroPic')||!dailyShot)return;
+ const img=$('astroPic');
+ img.onerror=()=>{if(img!==$('astroPic'))return;img.onerror=null;img.src=atlas[1].image;$('astroTitle').textContent='حوافّ كونية';$('skyTag').textContent='WEBB · من الأرشيف'};
+ img.src=dailyShot.url;
+ $('astroTitle').textContent=dailyShot.title;
+ $('skyTag').textContent='NASA · APOD   /   '+dailyShot.date
+}
+async function getDaily(){
+ if(!onTV||dailyLoading)return;
+ if(dailyShot&&Date.now()-dailyShot.stamp<3600000){renderDaily();return}
+ dailyLoading=true;
+ try{
+  const r=await fetch('/daily',{cache:'no-cache'});if(!r.ok)return;
+  const html=await r.text();
+  const s=html.slice(html.lastIndexOf('smd-embed-post__dynamic"')).slice(0,35000);
+  const img=s.match(/<img[^>]+src="(https:\/\/assets\.science\.nasa\.gov\/dynamicimage\/assets\/science\/cds\/apod\/[a-z0-9_./%-]+\.(?:jpg|jpeg|png|webp))/i);
+  const article=s.match(/https:\/\/science\.nasa\.gov\/image-article\/apod\/apod-(\d{4}-[a-z]+-\d{1,2})-([a-z0-9-]+)\//i);
+  if(!img||!article)return;
+  dailyShot={title:article[2].split('-').map(v=>v.slice(0,1).toUpperCase()+v.slice(1)).join(' '),date:article[1],url:img[1]+'?w=960&h=540&fit=clip',stamp:Date.now()};
+  renderDaily()
+ }catch{}finally{dailyLoading=false}
+}
+let frameSeries=[],spinning=false;
+async function spin(){
+ if(spinning)return;
+ spinning=true;
+ openBox('دوران الأرض','<p id="spinState">تجهيز ست لقطات من يوم واحد من كاميرا EPIC…</p>');
+ try{
+  const rows=await requestJSON('https://epic.gsfc.nasa.gov/api/natural');
+  rows.sort((a,b)=>a.date.localeCompare(b.date));
+  if(rows.length<6)throw Error();
+  const shots=[];
+  for(let i=0;i<6;i++){
+   if(!dialog.open||!$('spinState')||paused)return;
+   const a=latestEntry(rows[Math.round(i*(rows.length-1)/5)]);
+   if(shots.length&&a.date.slice(0,10)!==shots[0].date.slice(0,10))throw Error();
+   $('spinState').textContent='DSCOVR · '+(i+1)+' / 6';
+   await loadPhoto(a.image);shots.push(a)
+  }
+  frameSeries=shots
+ }catch{frameSeries=[6,7,11,8,9,10].map(i=>atlas[i])}finally{spinning=false}
+ if(!dialog.open||!$('spinState')||paused)return;
+ dialog.close();pointer(false);clearTimeout(timer);flight=frameSeries;position=0;quiet=false;saver.hidden=false;skipFlight(0)
+}
+function personalize(){
+ openBox('تخصيص الرئيسية','<p>غيّر اللون أو انقل أحد الاختصارات إلى بداية الصف.</p><div class="skyNav">'+themes.map((c,i)=>button('hue'+i,'<span style="color:'+c+'">●</span> '+['سماوي','نعناع','ذهبي','بنفسجي'][i],'control')).join('')+'</div><div class="skyNav">'+primary.map(k=>button('first'+k,catalog[k][0],'control')).join('')+'</div>'+button('album','الخلفية','control')+button('moon','التوقف والمؤشر','control'))
+}
+function quick(){
+ openBox('مركز التحكّم','<div class="quick">'+[['space','Space Center'],['health','الحرارة والأداء'],['connections','الشبكة'],['ports','المداخل وUSB'],['source','اختيار المصدر'],['custom','التخصيص'],['player','الموسيقى والفيديو'],['share','بث الهاتف'],['apps','تطبيقاتي'],['settings','إعدادات النظام'],['pointer','مؤشر بالأسهم'],['guestlink','اتصال الحاسبة'],['remote','فحص الريموت'],['compat','توافق التطبيقات'],['exit','إغلاق ORBIT']].map(([k,label])=>button(k,label,'control')).join('')+'</div>')
+}
+function centerAction(k){
+ if((k==='remote'||k==='compat'||k==='guestlink')&&onTV){dialog.close();location.href='orbit://'+k}
+ else if(k==='space')center();
+ else if(k==='spin')spin();
+ else if(k==='apod'){if(onTV)location.href='orbit://apod';else window.open('https://science.nasa.gov/apod/','_blank','noopener')}
+ else if(k==='tools')quick();
+ else if(k==='custom')personalize();
+ else if(k==='pointer'&&dialog.open){dialog.close();pointer(true)}
+ else if(k==='player'||k==='media')openBox('الوسائط',button('playfile','اختيار فيديو أو موسيقى','control go')+button('usbmedia','وسائط الشاشة وUSB','control'));
+ else if(k==='share'||k==='cast')openBox('بث الهاتف','<p>اختر خدمة الاستقبال المتوفرة على التلفزيون ثم افتح المشاركة من هاتفك.</p>'+button('mirror','Miracast','control go')+button('maxhub','MAXHUB','control')+button('dlna','DLNA','control'));
+ else if(['playfile','usbmedia','mirror','maxhub','dlna'].includes(k)&&onTV){if(dialog.open)dialog.close();location.href='orbit://'+k}
+ else if(/^hue[0-3]$/.test(k)){orbitTheme=+k.slice(-1);putLocal('accent',orbitTheme);applyColor()}
+ else if(k.startsWith('first')&&primary.includes(k.slice(5))){
+  primary.unshift(primary.splice(primary.indexOf(k.slice(5)),1)[0]);putLocal('order',primary);scene.querySelector('.tile').parentElement.innerHTML=primary.map(k=>tile(k)).join('');personalize()
+ }else return false;
+ return true
+}
+function startCenter(){
+ const order=getLocal('order');
+ if(Array.isArray(order)&&order.length===primary.length&&primary.every(x=>order.includes(x)))primary.splice(0,primary.length,...order);
+ applyColor()
+}
+
+
+function deviceAction(k){if(centerAction(k))return true;
+ if(k==='connections'||k==='الشبكة'){networkPage();return true}
+ if(!onTV)return false;
+ if(k==='tools'){openBox('الإعدادات',button('health','حالة التلفزيون','control go')+button('ports','المداخل والتخزين','control')+button('connections','الشبكة','control')+button('settings','إعدادات النظام','control')+button('moon','تخصيص ORBIT','control')+button('apps','تطبيقاتي','control')+button('exit','إغلاق','control'));return true}
+ if(k==='apps')k='installed';
+ if(['health','installed','manage','ports'].includes(k)){
+  if(k!=='health'&&dialog.open)dialog.close();
+  location.href='orbit://'+k;return true
+ }
+ const action=({'HDMI 1':'source','HDMI 2':'source',ATV:'source',DTV:'source',AV:'source',tv:'source',USB:'media',music:'media',video:'media',folder:'media'})[k]||k;
+ if(!['wifi','settings','source','media','yt','nf','web','cast','care','store','exit'].includes(action))return false;
+ if(dialog.open)dialog.close();location.href='orbit://'+action;return true
+}
+function nativePointer(){
+ if(!saver.hidden)wake();
+ if(cursor)pointer(false);
+ idle()
+}
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||paused)return;
+ if(cursor||!saver.hidden)nativePointer();
+ const b=e.target.closest('button');
+ if(b&&b!==document.activeElement&&!b.disabled)b.focus({preventScroll:true})
+},{passive:true});
+function remotePointer(){if(!saver.hidden){wake();return}if(dialog.open)dialog.close();pointer(!cursor)}
+function orbitOK(){
+ if(!saver.hidden)return wake();
+ if(cursor){if(last)last.click();return}
+ const el=document.activeElement;
+ if(el.tagName==='SELECT'){el.selectedIndex=(el.selectedIndex+1)%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));return}
+ el.click()
+}
+function orbitResume(){queueMicrotask(drawRing);if(document.hidden)return;paused=false;if(dialog.open&&$('vitals'))location.href='orbit://health';runTimers();rotate();if(!saver.hidden)wake();else idle();deferLive()}
+function orbitBack(){
+ if(!saver.hidden)wake();else if(dialog.open)dialog.close();else if(cursor)pointer(false);else return false;
+ return true
+}
+
+
+
+
+
+
+const $=id=>document.getElementById(id),screenBox=$('screen'),scene=$('scene'),dialog=$('dialog'),saver=$('saver');
+const styles=['أفق','سينما','مصادر','صباح','خفيف'];
+const notes=['أفق · توازن بين التطبيقات والمداخل، بلون بحري','سينما · المشهد أولاً وشريط التطبيقات بالأسفل','مصادر · المداخل والقنوات أولاً مع قائمة جانبية','صباح · لوحة فاتحة للساعة والطقس والأدوات','خفيف · بلا صور خلفية، وأيقونات كبيرة'];
+const design=['ساعة ليلية','جبال وبحيرة','كثبان الغروب','معرض صورك','أسود هادئ'];
+let cfg={theme:0,ambient:0,delay:120,mouse:0};try{let c=JSON.parse(localStorage.getItem('orbit-public-orbit'));if(c&&styles[c.theme]&&design[c.ambient]&&[0,60,120,300].includes(c.delay)&&[0,1].includes(c.mouse))cfg=c}catch{}
+let photos=[],cursor=false,x=.5,y=.5,timer,shift=0,last,frame;
+const icons={
+yt:'<rect x="1" y="5" width="22" height="14" rx="5" fill="currentColor" stroke="none"/><path d="M10 9l5 3-5 3Z" fill="#d61930" stroke="none"/>',
+nf:'<path d="M6 22V2h4l4 10V2h4v20h-4L10 12v10Z" fill="#ff2437" stroke="none"/>',
+store:'<path d="M4 3l16 9-16 9Z M4 3l11 12 M4 21L15 9"/>',
+web:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>',
+cast:'<path d="M3 8V4h18v15h-5M3 12a9 9 0 019 9M3 16a5 5 0 015 5M3 20v1"/>',
+media:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3Z"/>',
+input:'<path d="M2 7h20v6l-4 4H6l-4-4ZM8 11h8"/>',
+tv:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8M8 2l4 3 4-3"/>',
+apps:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+folder:'<path d="M2 5h7l3 3h10v12H2Z"/>',
+tools:'<path d="M3 7h12m4 0h2M3 17h3m4 0h11"/><circle cx="17" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',
+care:'<path d="M2 13h5l3-9 4 16 3-7h5"/>',
+moon:'<path d="M20 16A9 9 0 018 4a9 9 0 1012 12Z"/>',
+sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12l2 2M4 20l2-2M18 6l2-2"/>',
+play:'<path d="M6 3l14 9-14 9Z" fill="currentColor"/>',music:'<path d="M9 18V6l12-3v12"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/>',
+photo:'<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 18l7-8 5 6 3-3 5 5"/><circle cx="16" cy="8" r="2"/>'};
+const icon=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[k]+'</svg>';
+const catalog={
+yt:['YouTube','#d7192e','زر الريموت يستهدف com.google.android.youtube.tv. نختبر الفتح والتشغيل بالحزمة الرسمية على التلفزيون.'],
+nf:['Netflix','#111217','إعداد المصنع يستهدف com.netflix.mediaclient. تشغيل الخدمة يعتمد على دعم الجهاز وتوافق التطبيق.'],
+store:['Google Play','#126450','يتطلب متجر Google واعتماد الجهاز. اختصار المتجر في إعدادات STARK يشير لمتجر الشركة.'],
+web:['المتصفح','#2549b3','تجربة المؤشر داخل المتصفح تعتمد على دعم التطبيق. جرّب M هنا في واجهة المعاينة.'],
+cast:['بث الهاتف','#61449b','خيارات الاختبار على الجهاز تشمل Miracast وDLNA ومشاركة شاشة الهاتف.'],
+media:['الوسائط','#9e543b','ملفات USB والفيديو والموسيقى والصور.'],
+folder:['ملفاتي','#256477','التخزين الداخلي ووسائط USB.'],photo:['صوري','#854c4f','اختر صوراً محلية لتجربة شاشة التوقف.'],
+music:['الموسيقى','#6b4977','تشغيل الملفات الصوتية المحلية وقوائم التشغيل.'],
+care:['مساعد التلفزيون','#256174','من آخر تقرير محفوظ كان المتاح 258 MiB من الرام و505 MiB من مساحة البيانات. لا يجري أي تنظيف في المعاينة.'],
+tools:['الإعدادات','#344459'],apps:['التطبيقات','#4b466f'],input:['المصادر','#186454'],moon:['شاشة التوقف','#383762'],sun:['الطقس','#ad6939','Open-Meteo'],
+tv:['التلفزيون','#355a89','قنوات ATV وDTV والبحث عن القنوات.']};
+const primary=['yt','nf','store','web','cast','media'],inputs=['HDMI 1','HDMI 2','ATV','AV','DTV','USB'];
+const button=(id,label,cl='',attr='')=>'<button class="'+cl+'" data-do="'+id+'" '+attr+'>'+label+'</button>';
+const tile=(k,mono=false)=>button(k,icon(k)+catalog[k][0],'tile',mono?'':'style="--tile:'+catalog[k][1]+';--ink:white"');
+const grid=(arr,fn)=>'<div class="grid">'+arr.map(k=>fn(k)).join('')+'</div>';
+const sources=()=>grid(inputs,k=>button(k,icon(k.startsWith('HDMI')?'input':k=='USB'?'folder':'tv')+'<bdi>'+k+'</bdi>','src'));
+const brand=document.querySelector('.brand').outerHTML;
+const clock='<span class="clock" dir="ltr"></span>';
+const mini=(k)=>button(k,icon(k),'','aria-label="'+catalog[k][0]+'" title="'+catalog[k][0]+'"');
+const topBar=(logo=true)=>'<div class="spread top">'+(logo?brand:'<strong>المداخل والقنوات</strong>')+'<div class="line"><span class="weather">بغداد　 24° ☀</span>'+clock+mini('moon')+mini('tools')+'</div></div>';
+
+function persist(){try{localStorage.setItem('orbit-public-orbit',JSON.stringify(cfg))}catch{}}
+const atlas=[{"kind":"earth","title":"الأرض من الفضاء","story":"قرص الأرض المضيء من كاميرا ناسا على متن دسكفر.","mission":"DSCOVR  /  EPIC","line1":"2026-12-11 21:58 UTC","line2":"27.0° S   153.0° W","detail":"وقت الالتقاط بالتوقيت العالمي، والإحداثيات لمركز القرص. تُفحص صور ناسا كل ست ساعات أثناء فتح الواجهة.","credit":"NASA / NOAA · DSCOVR EPIC","url":"https://epic.gsfc.nasa.gov/archive/natural/2024/06/21/jpg/epic_1b_20261211220339.jpg","file":"latest","date":"2026-12-11 21:58:51","image":"https://appassets.androidplatform.net/latest.jpg"},{"kind":"carina","title":"حوافّ كونية","story":"في سديم القاعدة، تنحت رياح النجوم حافّة هائلة من الغاز والغبار.","mission":"JWST  /  NIRCam","line1":"NGC 3324","line2":"NEAR INFRARED","detail":"تكشف الأشعة تحت الحمراء نجوماً فتية كانت محجوبة خلف الغبار.","credit":"NASA, ESA, CSA, STScI","url":"https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/","file":"carina-pack","image":"https://appassets.androidplatform.net/carina-pack.jpg"},{"kind":"saturn","title":"وداعاً زحل","story":"نظرة من كاسيني إلى زحل وحلقاته، والشمس خلف الكوكب.","mission":"CASSINI  /  ISS","line1":"PIA17218","line2":"SATURN","detail":"هذا المشهد فسيفساء جُمعت من صور عديدة خلال الأيام الأخيرة للمسبار حول زحل.","credit":"NASA / JPL-Caltech / SSI","url":"https://science.nasa.gov/resource/a-farewell-to-saturn-2/","file":"saturn","image":"https://appassets.androidplatform.net/saturn.jpg"},{"kind":"m51","title":"مجرّة الدوّامة","story":"ذراعان حلزونيّتان تلتفّان حول النواة، وبالقرب منهما مجرّة أصغر.","mission":"HUBBLE  /  ACS","line1":"M51","line2":"31 MLY","detail":"تبعد الدوّامة عنّا نحو 31 مليون سنة ضوئية. تتناثر على ذراعيها مناطق وردية تتشكّل فيها النجوم.","credit":"NASA, ESA, S. Beckwith (STScI), Hubble Heritage Team (STScI/AURA)","url":"https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/","file":"m51","image":"https://appassets.androidplatform.net/m51.jpg"},{"kind":"pillars2","title":"أعمدة الخلق","story":"في قلب سديم النسر، تولد نجوم جديدة داخل أعمدة من الغاز والغبار.","mission":"JWST  /  NIRCam","line1":"M16","line2":"6,500 LY","detail":"على بُعد نحو 6500 سنة ضوئية، تكشف كاميرا ويب وهج النجوم الفتية بين الأعمدة.","credit":"NASA, ESA, CSA, STScI · J. DePasquale, A. Koekemoer, A. Pagan (STScI)","url":"https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/","file":"pillars2-pack","image":"https://appassets.androidplatform.net/pillars2-pack.jpg"},{"kind":"ring","title":"سديم الحلقة الجنوبي","story":"أغلفة متداخلة من الغاز قذفها نجم في أواخر حياته.","mission":"JWST  /  NIRCam","line1":"NGC 3132","line2":"NEAR INFRARED","detail":"كلّ غلاف يحكي مرحلة من فقدان النجم لطبقاته الخارجية.","credit":"NASA, ESA, CSA, STScI","url":"https://science.nasa.gov/asset/webb/southern-ring-nebula-nircam-image/","file":"ring-pack","image":"https://appassets.androidplatform.net/ring-pack.jpg"},{"kind":"earth","title":"شرق آسيا والهادئ","story":"فوق غرب المحيط الهادئ، تمتدّ سحب بيضاء بين الجزر والساحل الآسيوي.","mission":"DSCOVR  /  EPIC","line1":"21 JUN 2024 · 02:33 UTC","line2":"18.9° N   132.4° E","detail":"الإحداثيات تخصّ مركز القرص في الصورة. التقطتها كاميرا EPIC من مسافة تقارب 1,470,902 كم من مركز الأرض.","credit":"NASA / NOAA · DSCOVR EPIC","url":"https://epic.gsfc.nasa.gov/archive/natural/2024/06/21/jpg/epic_1b_20240621023807.jpg","file":"earth2","image":"https://appassets.androidplatform.net/earth2.jpg"},{"kind":"earth","title":"فوق المحيط الهندي","story":"شبه الجزيرة الهندية تبرز جنوباً بين بحر العرب وخليج البنغال.","mission":"DSCOVR  /  EPIC","line1":"21 JUN 2024 · 06:55 UTC","line2":"18.9° N   67.0° E","detail":"الإحداثيات تخصّ مركز القرص في الصورة. التقطتها كاميرا EPIC من مسافة تقارب 1,470,463 كم من مركز الأرض.","credit":"NASA / NOAA · DSCOVR EPIC","url":"https://epic.gsfc.nasa.gov/archive/natural/2024/06/21/jpg/epic_1b_20240621065956.jpg","file":"earth6","image":"https://appassets.androidplatform.net/earth6.jpg"},{"kind":"earth","title":"أفريقيا وأوروبا","story":"حزام البحر المتوسط يفصل الصحراء الكبرى عن جنوب أوروبا.","mission":"DSCOVR  /  EPIC","line1":"21 JUN 2024 · 11:16 UTC","line2":"18.8° N   1.5° E","detail":"الإحداثيات تخصّ مركز القرص في الصورة. التقطتها كاميرا EPIC من مسافة تقارب 1,470,032 كم من مركز الأرض.","credit":"NASA / NOAA · DSCOVR EPIC","url":"https://epic.gsfc.nasa.gov/archive/natural/2024/06/21/jpg/epic_1b_20240621112146.jpg","file":"earth10","image":"https://appassets.androidplatform.net/earth10.jpg"},{"kind":"earth","title":"الأميركتان","story":"بين قارّتين، تتقوّس جزر الكاريبي في مياه الأطلسي.","mission":"DSCOVR  /  EPIC","line1":"21 JUN 2024 · 16:44 UTC","line2":"18.8° N   80.3° W","detail":"الإحداثيات تخصّ مركز القرص في الصورة. التقطتها كاميرا EPIC من مسافة تقارب 1,469,505 كم من مركز الأرض.","credit":"NASA / NOAA · DSCOVR EPIC","url":"https://epic.gsfc.nasa.gov/archive/natural/2024/06/21/jpg/epic_1b_20240621164903.jpg","file":"earth15","image":"https://appassets.androidplatform.net/earth15.jpg"},{"kind":"earth","title":"المحيط الهادئ","story":"الماء يملأ معظم القرص، والسحب ترسم دوّامات فوق المحيط.","mission":"DSCOVR  /  EPIC","line1":"21 JUN 2024 · 21:06 UTC","line2":"18.7° N   145.7° W","detail":"الإحداثيات تخصّ مركز القرص في الصورة. التقطتها كاميرا EPIC من مسافة تقارب 1,469,093 كم من مركز الأرض.","credit":"NASA / NOAA · DSCOVR EPIC","url":"https://epic.gsfc.nasa.gov/archive/natural/2024/06/21/jpg/epic_1b_20240621211053.jpg","file":"earth19","image":"https://appassets.androidplatform.net/earth19.jpg"},{"kind":"earth","title":"الأرض من الفضاء","story":"بين أفريقيا وشبه الجزيرة العربية، يظهر البحر الأحمر كخيط أزرق وسط الصحراء.","mission":"DSCOVR  /  EPIC","line1":"21 JUN 2024 · 09:06 UTC","line2":"18.8° N   34.2° E","detail":"الإحداثيات تخصّ مركز القرص في الصورة. التقطتها كاميرا EPIC من مسافة تقارب 1,470,246 كم من مركز الأرض.","credit":"NASA / NOAA · DSCOVR EPIC","url":"https://epic.gsfc.nasa.gov/archive/natural/2024/06/21/jpg/epic_1b_20240621091050.jpg","file":"earth8","image":"https://appassets.androidplatform.net/earth8.jpg"}];
+const cities=[['بغداد',33.31,44.37],['البصرة',30.51,47.81],['الموصل',36.34,43.13],['أربيل',36.19,44.01],['النجف',32,44.34],['كربلاء',32.61,44.02],['السليمانية',35.56,45.44],['دهوك',36.86,42.99],['كركوك',35.47,44.39],['الحلة',32.47,44.43],['الرمادي',33.43,43.3],['الناصرية',31.04,46.26],['الكوت',32.5,45.82],['العمارة',31.84,47.14],['بعقوبة',33.75,44.64],['الديوانية',31.99,44.93],['السماوة',31.32,45.28],['تكريت',34.61,43.68],['حلبجة',35.18,45.99]];
+function getLocal(k){try{return JSON.parse(localStorage.getItem('orbit-live-'+k))}catch{return null}}
+function putLocal(k,v){try{localStorage.setItem('orbit-live-'+k,JSON.stringify(v))}catch{}}
+let city=Number(getLocal('city'))||0;if(!cities[city])city=0;
+let weather=getLocal('w'+city),wState='',earthState='محفوظة',lastEarth=0,lastWeather=0,wId=0,busy=false;
+const bundled=atlas[0];
+function skySymbol(code,day){
+ const known=Number.isInteger(code);
+ const kind=!known?'unknown':code>=95?'storm':code>=85||code>=71&&code<=77?'snow':code>=51?'rain':code>=45?'mist':code===3?'cloud':code>0?'part':'clear';
+ const label={unknown:'الطقس',storm:'عواصف رعدية',snow:'ثلوج',rain:'أمطار',mist:'ضباب',cloud:'غائم',part:'غائم جزئياً',clear:'صافٍ'}[kind];
+ const sun='<circle cx="24" cy="24" r="11.5" fill="#ffd663"/><path stroke="#ffbf41" stroke-width="3.5" d="M24 3v5m0 32v5M3 24h5m32 0h5M9 9l4 4m22 22 4 4M9 39l4-4m22-22 4-4"/>';
+ const moon='<path fill="#ffd267" d="M35 32A18 18 0 0 1 16 5a19 19 0 1 0 25 26Z"/>';
+ const cloud='<path fill="#9dbbda" d="M11 36a9 9 0 0 1 .3-18 13 13 0 0 1 25 2A8 8 0 0 1 36 36Z"/><path fill="#edf6ff" d="M10 33a7 7 0 0 1 2-14 12 12 0 0 1 23 1 6.6 6.6 0 1 1 1 13Z"/>';
+ const extra={rain:'<path stroke="#65cfff" stroke-width="3" d="M14 38l-3 6m14-6-3 6m14-6-3 6"/>',mist:'<path stroke="#bfe7fa" stroke-width="3.5" d="M6 31h34M12 38h31M5 45h28"/>',snow:'<path stroke="#9fe4ff" stroke-width="3.5" d="M11 41h.3M24 44h.3M37 41h.3"/>',storm:'<path fill="#ffce57" d="M24 24h10L25 34h6L17 47l4-11h-6Z"/>'};
+ const sky=day?sun:moon;
+ const drawing=kind==='clear'?sky:kind==='unknown'?'<circle cx="24" cy="24" r="6" fill="#9dbbda"/>':kind==='part'?'<g transform="translate(12 0) scale(.73)">'+sky+'</g><g transform="translate(0 12) scale(.86)">'+cloud+'</g>':'<g transform="translate(0 '+(kind==='mist'?-8:kind==='cloud'?2:-3)+')">'+cloud+'</g>'+(extra[kind]||'');
+ return ['<svg class="wx" viewBox="0 0 48 48" role="img" aria-label="'+label+'" fill="none" stroke-linecap="round">'+drawing+'</svg>',label]
+}
+function conditions(){
+ const w=weather,[glyph,label]=skySymbol(w?.weather_code,w?.is_day);
+ const old=w&&(Date.now()-w.stamp>3600000||wState==='دون اتصال');
+ return '<span class="symbol">'+glyph+'</span> '+cities[city][0]+' <bdi>'+(w?Math.round(w.temperature_2m)+'°C':'—')+'</bdi> '+(old?'محفوظ':label)
+}
+function weatherDetails(){
+ return daylight()+week()+'<p>'+conditions()+'</p><p>'+wState+(weather?' · '+new Date(weather.stamp).toLocaleString('ar-IQ'):'')+'</p><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a>'
+}
+function weatherPanel(){
+ openBox('الطقس','<label>المدينة<select data-town="1">'+cities.map(([s],i)=>'<option value="'+i+'" '+(i===city?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="forecast">'+weatherDetails()+'</div>'+button('refreshW','تحديث الطقس','control go'))
+}
+function updateLive(){if($('solar'))$('solar').innerHTML=daylight();if($('skyWeek'))$('skyWeek').innerHTML=conditions()+week();
+ document.querySelectorAll('.climate').forEach(el=>el.innerHTML=conditions());
+ document.querySelectorAll('.earthState').forEach(el=>el.textContent=earthState);
+ if($('forecast'))$('forecast').innerHTML=weatherDetails()
+}
+async function requestJSON(url){
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+ try{const r=await fetch(url,{signal:ac.signal,cache:'no-store',credentials:'omit'});if(!r.ok)throw Error();return await r.json()}finally{clearTimeout(t)}
+}
+async function loadWeather(){
+ const id=++wId,[,lat,lon]=cities[city];lastWeather=Date.now();wState='جارٍ التحديث';updateLive();
+ try{
+ const {current:w,daily}=await requestJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&daily=temperature_2m_min,temperature_2m_max,weather_code,sunrise,sunset&timezone=Asia%2FBaghdad&forecast_days=7');
+ if(id!==wId)return;
+ if(!Number.isFinite(w.temperature_2m)||!Number.isInteger(w.weather_code))throw Error();
+ weather={...w,daily,stamp:Date.now()};putLocal('w'+city,weather);wState='آخر تحديث'
+ }catch{if(id===wId)wState='دون اتصال'}
+ updateLive()
+}
+function latestEntry(d){
+ const {lat,lon}=d.centroid_coordinates;
+ if(!/^epic_1b_[0-9]{14}$/.test(d.image)||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(d.date)||!Number.isFinite(lat)||!Number.isFinite(lon))throw Error();
+ const url='https://epic.gsfc.nasa.gov/archive/natural/'+d.date.slice(0,10).replaceAll('-','/')+'/jpg/'+d.image+'.jpg';
+ return {...bundled,date:d.date,line1:d.date.slice(0,16)+' UTC',line2:Math.abs(lat).toFixed(1)+'° '+(lat<0?'S':'N')+'   '+Math.abs(lon).toFixed(1)+'° '+(lon<0?'W':'E'),image:url,url}
+}
+function loadPhoto(src){
+ return new Promise((resolve,reject)=>{const img=new Image(),t=setTimeout(()=>reject(Error()),16000);img.onload=()=>{clearTimeout(t);resolve()};img.onerror=()=>{clearTimeout(t);reject(Error())};img.src=src})
+}
+function replaceEarth(a){
+ atlas[0]=a;
+ if(!saver.hidden){pendingEarth=selected===0;if(flight[position]===0)showSky()}
+ else if(!dialog.open&&selected===0&&!cursor)home();
+ else if(selected===0)pendingEarth=true
+}
+let pendingEarth=false;
+function resumeEarth(){if(pendingEarth&&saver.hidden&&!dialog.open&&!cursor){pendingEarth=false;home()}}
+async function loadEarth(){
+ if(busy)return;busy=true;lastEarth=Date.now();earthState='جارٍ التحقق';updateLive();
+ try{
+ const data=await requestJSON('https://epic.gsfc.nasa.gov/api/natural');
+ const sorted=data.filter(d=>d?.image&&d.date).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!sorted.length)throw Error();
+ let found=false;
+ for(const d of sorted.slice(0,3)){
+ if(d.date<=atlas[0].date)break;
+ try{const a=latestEntry(d);await loadPhoto(a.url);replaceEarth(a);found=true;putLocal('earth',{date:d.date,image:d.image,centroid_coordinates:d.centroid_coordinates});break}catch{}
+ }
+ if(found||atlas[0].date>=sorted[0].date)putLocal('earthChecked',Date.now());earthState=atlas[0].date===sorted[0].date?'أحدث لقطة':found?'تم التحديث':'محفوظة'
+ }catch{earthState='محفوظة'}finally{busy=false;updateLive()}
+}
+function syncLive(force=false){
+ if(paused||document.hidden||navigator.onLine===false)return;
+ if(force||Date.now()-lastWeather>=1800000)loadWeather();
+ if(force||Date.now()-lastEarth>=21600000)loadEarth()
+}
+function initLive(){
+ const now=Date.now(),stamp=getLocal('earthChecked');
+ if(weather?.stamp>0&&weather.stamp<=now)lastWeather=weather.stamp;
+ if(stamp>0&&stamp<=now)lastEarth=stamp;
+ const d=getLocal('earth');
+ if(d?.date>bundled.date){try{const a=latestEntry(d);setTimeout(()=>{if(!paused&&!document.hidden&&a.date>atlas[0].date)replaceEarth(a)},3800)}catch{}}
+ deferLive();runTimers();
+ window.addEventListener('online',()=>syncLive(true));
+ dialog.addEventListener('close',resumeEarth);document.addEventListener('keyup',resumeEarth);document.addEventListener('click',resumeEarth);
+ document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.src===atlas[0].url&&atlas[0]!==bundled){earthState='محفوظة';replaceEarth(bundled);e.target.src=bundled.image;updateLive()}},true)
+}
+function liveAction(k){
+ if(k==='sun')weatherPanel();
+ else if(k==='refreshW')loadWeather();
+ else if(k==='refreshEarth'){selectPhoto(0);loadEarth()}
+ else return false;
+ return true
+}
+
+
+const setNames=['رحلة كونية','الأرض من DSCOVR','الفضاء العميق','زحل والأرض','لقطتي المختارة'];
+const prefKey='orbit-public-os-observatory-v1';
+let astro={shot:0,group:0,speed:30,auto:0,clear:0};
+try{const s=JSON.parse(localStorage.getItem(prefKey));if(s&&atlas[s.shot]&&setNames[s.group]&&[10,30,60,120].includes(s.speed))astro=s}catch{}
+let selected=astro.shot,swipe=0,playId;
+function saveState(){persist();try{localStorage.setItem(prefKey,JSON.stringify(astro))}catch{}}
+function stars(){
+ let k=888,rand=()=>((k=(k*16807)%2147483647)/2147483647);
+ const groups=['','',''];
+ for(let i=0;i<180;i++){
+  const x=Math.floor(rand()*1400),y=Math.floor(rand()*700),r=rand();
+  groups[Math.floor(3*r*r)]+='M'+x+' '+y+'h.1';
+ }
+ return '<div class="starbase"><svg viewBox="0 0 1400 700" preserveAspectRatio="none" stroke="#d8eaff" stroke-linecap="round">'+groups.map((d,i)=>'<path opacity="'+(.35+.18*i)+'" stroke-width="'+(1+i)+'" d="'+d+'"/>').join('')+'</svg></div>'
+}
+
+
+const starField=stars();
+const pad=n=>String(n).padStart(2,'0');
+function backdrop(item,ss=false){
+ return starField+(item.kind==='earth'&&!ss?'<div class="orbit"></div>':'')+'<img alt="'+item.title+'" class="skyPic" decoding="async" src="'+item.image+'">';
+}
+function metrics(a){return '<div class="metrics"><b>'+a.line1+'</b><span>·</span>'+a.line2+'</div>'}
+function home(){pendingEarth=false;
+ const a=atlas[selected];
+ const focusId=scene.contains(document.activeElement)?document.activeElement.dataset.do:'';
+ let nav='<div class="spread top">'+brand+button('connections','Wi-Fi · LAN')+button('sun',conditions(),'climate')+'<div class="observatory">ORBIT　 /　 أوربت</div><div class="line"><small id="date"></small>'+clock+mini('moon')+mini('tools')+'</div></div>';
+ let photo='<div class="panelSky '+a.kind+'">'+backdrop(a)+'<div class="skyCopy"><div class="eyebrow">'+a.mission+(selected===0?' <b class="earthState">'+earthState+'</b>':'')+'</div><h1>'+a.title+'</h1><p>'+a.story+'</p>'+metrics(a)+'<div class="line">'+button('apps','تطبيقاتي')+button('space','Space Center','light')+button('aboutShot','اللقطة')+(selected===0?button('refreshEarth','↻ تحديث الأرض'):button('refreshEarth','↻ الأرض'))+'</div></div><div class="voyage">'+button('prev','&#8592;','','aria-label="الصورة السابقة"')+'<span>'+pad(selected+1)+' / '+atlas.length+'</span><div class="track"><i style="width:'+100*(selected+1)/atlas.length+'%"></i></div>'+button('next','&#8594;','','aria-label="الصورة التالية"')+'</div></div>';
+ const old=scene.querySelector(".panelSky");if(old){old.outerHTML=photo}else scene.innerHTML=nav+photo+'<h2>تطبيقاتي　<span class="heatFlag" hidden></span><span id="socChip" hidden><svg viewBox="0 0 20 24" width="17" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/><path d="M10 9v9"/><circle cx="10" cy="18" r="1"/></svg>حرارة الشريحة <bdi id="socLabel"></bdi></span></h2>'+grid(primary,k=>tile(k))+'<h2>مصادر المشاهدة'+(onTV?'<span class="sourceNote">اختر المدخل من قائمة التلفزيون · USB يفتح الوسائط</span>':'')+'</h2>'+sources();
+ $('desc').textContent='أفق الفضاء　 ·　 '+a.title+'　 /　 '+a.mission;
+ if(!old&&net)netStatus(net.w,net.l,net.v,net.b);updateClock();
+ const best=[...scene.querySelectorAll('button')].find(b=>b.dataset.do===focusId)||scene.querySelector('.light');
+ best.focus({preventScroll:true});
+}
+let lastNav=0;
+function rotate(){clearInterval(playId);if(!paused&&astro.auto)playId=setInterval(()=>{if(!paused&&!dialog.open&&saver.hidden&&!cursor&&!document.hidden&&performance.now()-lastNav>4500){selected=(selected+1)%atlas.length;home()}},astro.speed*1000)}
+function selectPhoto(n){selected=(n+atlas.length)%atlas.length;astro.shot=selected;saveState();if(dialog.open)dialog.close();home();rotate();idle()}
+function gallery(){
+ openBox('مرصد الصور','<div class="catalog">'+atlas.map((a,i)=>button('shot'+i,'<img decoding="async" alt="" src="'+thumbnail(a)+'">'+(i===0?'دسكفر · '+a.date.slice(0,10):a.kind==='earth'?'<bdi>'+a.line1.slice(-9)+'</bdi>':a.title),(a.kind==='earth'?'globe ':'')+(selected===i?'chosen':''))).join('')+'</div><p>اللقطة الأولى تتحدّث من ناسا. بقية صور الأرض من يوم 21 حزيران 2024، بتوقيت UTC. اختر لقطة للرئيسية.</p>');
+ dialog.querySelector('.chosen').focus();
+}
+function infoShot(){
+ let a=atlas[selected];
+ openBox(a.title,'<div class="caption">'+a.mission+'</div><p>'+a.story+'</p><p>'+a.detail+'</p>'+metrics(a)+'<div class="caption">'+a.credit+'</div><p><a href="'+a.url+'" target="_blank" rel="noopener">المصدر لدى ناسا ↗</a></p>'+button('solo','عرض الصورة كاملة','control go')+button('album','المرصد','control'));
+}
+function setting(id,pairs){return options(id,pairs).replace('data-pref','data-space').replace(/ selected/g,'').replace('value="'+astro[id]+'"','value="'+astro[id]+'" selected')}
+function prefs(){
+ openBox('الرئيسية وشاشة التوقف',
+ '<label>المشهد الرئيسي'+setting('auto',[[0,'ثابت'],[1,'يتبدّل تلقائياً']])+'</label>'+
+ '<label>صور التوقف'+setting('group',setNames.map((s,i)=>[i,s]))+'</label>'+
+ '<label>بدء الخمول'+options('delay',[[0,'إيقاف'],[60,'دقيقة'],[120,'دقيقتان'],[300,'خمس دقائق']])+'</label>'+
+ '<label>تبديل اللقطات'+setting('speed',[[10,'10 ثوانٍ'],[30,'30 ثانية'],[60,'دقيقة'],[120,'دقيقتان']])+'</label>'+
+ '<label>تخطيط التوقف'+setting('clear',[[0,'ساعة ومعلومات'],[1,'الصورة كاملة فقط']])+'</label>'+
+ '<label>سرعة المؤشر'+options('mouse',[[0,'دقيق'],[1,'سريع']])+'</label>'+
+ '<p>يُحفظ الاختيار تلقائياً على هذا المتصفح. استخدم السهمين أثناء التوقف للتنقّل و I لإظهار المعلومات أو إخفائها.</p>'+button('test','معاينة التوقف','control go')+button('album','تغيير الصورة','control'))
+}
+let flight=[],position=0,quiet=false;
+let skyTicket=0,skyNext=null,skyDelay=0,skyClean=0,hiddenTemp;
+function stopSlides(){
+ ++skyTicket;clearTimeout(skyDelay);clearTimeout(skyClean);skyNext=null;
+}
+function slideAt(i){return flight===frameSeries?flight[i]:atlas[flight[i]]}
+function makeSlide(item,idx){
+ const box=document.createElement('div');
+ box.className='spaceFilm '+item.kind+(quiet?' clean':'');
+ box.innerHTML=backdrop(item,true)+'<div class="timebox" style="top:'+(10+idx%3*4)+'%;right:'+(5+idx%2*3)+'%">'+clock+'<p>'+new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'})+'</p><div class="climate">'+conditions()+'</div></div><div class="spcaption"><div class="eyebrow">'+item.mission+'</div><h1>'+item.title+'</h1><p>'+item.story+'</p>'+metrics(item)+'</div><div class="spcredit">'+item.credit+'</div>';
+
+ const pic=box.querySelector('img');
+ const ready=pic.decode().catch(async()=>{
+   if(item.kind==='earth'&&item.image!==bundled.image){
+    pic.src=bundled.image;
+    await pic.decode().catch(()=>{});
+   }
+ });
+ return {box,item,idx,ready,pic};
+}
+function showSky(){
+ const i=position,item=slideAt(i);
+ const prepared=skyNext?.idx===i&&skyNext.item===item?skyNext:null;
+ stopSlides();
+ const token=skyTicket;
+ const slide=prepared||makeSlide(item,i);
+ const old=saver.lastElementChild;
+ const place=()=>{
+  if(token!==skyTicket||saver.hidden||paused)return;
+  const box=slide.box;
+  box.classList.toggle('clean',quiet);
+  box.querySelector('.climate').innerHTML=conditions();
+  box.querySelector('.timebox p').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});
+  if(old&&slide.pic.naturalWidth){
+    while(saver.firstElementChild!==old)saver.firstElementChild.remove();saver.append(box);
+    box.animate([{opacity:0},{opacity:1}],{duration:560,easing:'ease-in-out'});
+    skyClean=setTimeout(()=>{if(token===skyTicket)old.remove()},700);
+  }else if(!old)saver.replaceChildren(box);
+  updateClock();
+  if(flight.length>1){
+    const next=(i+1)%flight.length;
+    skyDelay=setTimeout(()=>{if(token===skyTicket&&!paused&&!saver.hidden)skyNext=makeSlide(slideAt(next),next)},flight===frameSeries?800:1800)
+  }
+ };
+ if(!old||prepared?.pic.naturalWidth)place();
+ else Promise.race([slide.ready,new Promise(r=>setTimeout(r,2000))]).then(place);
+}
+function skipFlight(n){position=(position+n+flight.length)%flight.length;showSky();clearInterval(frame);if(flight.length>1)frame=setInterval(()=>{position=(position+1)%flight.length;showSky()},flight===frameSeries?2600:astro.speed*1000)}
+function startSaver(manual,solo=false){if(paused||document.hidden)return;
+ if(dialog.open)dialog.close();pointer(false);clearTimeout(timer);
+ let seq=[0,1,2,3,4,5,6,7,8,9,10,11];
+ if(astro.group===1)seq=[0,6,7,11,8,9,10];
+ if(astro.group===2)seq=[1,3,4,5];
+ if(astro.group===3)seq=[2,0,2,9,2,6];
+ if(astro.group===4||solo)seq=[selected];
+ flight=seq;position=astro.group===0?selected:0;quiet=solo||!!astro.clear;
+ saver.hidden=false;skipFlight(0);
+}
+function setUi(){
+ $('tabs').innerHTML=button('refreshEarth','↻ أحدث صورة للأرض')+button('album','مرصد الصور')+button('moon','تخصيص')+button('save','شاشة التوقف');
+ $('pad').innerHTML=[['prev','السابق ['],['next','التالي ]'],['pointer','الماوس M'],['yt','YouTube Y'],['nf','Netflix N'],['input','المصادر'],['aboutShot','بيانات اللقطة I'],['save','التوقف S']].map(([k,n])=>button(k,n,'control')).join('');
+ $('notice').textContent='صور NASA EPIC كل 6 ساعات · الطقس من Open-Meteo كل 30 دقيقة · الساعة محلية. التطبيقات والمداخل معاينة على الحاسبة.';
+ $('desc').nextElementSibling.textContent='الأسهم للتنقّل · Enter للاختيار · F لملء الشاشة · Esc للرجوع';
+}
+function spaceAction(k){if(deviceAction(k))return true;if(liveAction(k))return true;
+ if(k==='home'){if(dialog.open)dialog.close();pointer(false);home();return true}
+ if(k==='album'){gallery();return true}
+ if(k==='next'||k==='prev'){selectPhoto(selected+(k==='next'?1:-1));return true}
+ if(k==='aboutShot'){infoShot();return true}
+ if(k==='solo'){startSaver(true,true);return true}
+ if(k.startsWith('shot')){selectPhoto(+k.slice(4));return true}
+ return false
+}
+function wake(){stopSlides();clearInterval(frame);if(flight===frameSeries){flight=[];frameSeries=[]}saver.hidden=true;saver.replaceChildren();if(hiddenTemp!==undefined)socUpdate(hiddenTemp);resumeEarth();idle()}
+saver.onclick=e=>{e.stopPropagation();wake()};
+function choose(){home();idle()}
+function changePref(e){let t=e.target;if(t.dataset.town){city=Number(t.value);putLocal('city',city);weather=getLocal('w'+city);loadWeather();return}if(t.dataset.space)astro[t.dataset.space]=+t.value;else cfg[t.dataset.pref]=+t.value;saveState();rotate()}
+
+
+function format12(hour,minute){
+ return (hour%12||12)+':'+String(minute).padStart(2,'0')+'\u00a0'+(hour<12?'ص':'م')
+}
+let dateKey,dayLabel;
+function updateClock(){
+ const d=new Date(),value=format12(d.getHours(),d.getMinutes());
+ document.querySelectorAll('.clock').forEach(t=>{if(t.textContent!==value)t.textContent=value});
+ const el=$('date');if(!el)return;
+ const key=d.toDateString();
+ if(key!==dateKey){
+  dayLabel=d.toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'});dateKey=key
+ }
+ if(el.textContent!==dayLabel)el.textContent=dayLabel
+}
+function openBox(title,content){rememberFocus();
+ pointer(false);clearTimeout(timer);
+ dialog.innerHTML='<small style="color:#a9e7d2" dir="ltr">ORBIT　/　Newal Edition</small><h2>'+title+'</h2>'+content+button('close','رجوع','control');
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0;dialog.querySelector('button,select').focus()
+}
+function list(title,arr){openBox(title,arr.map(k=>button(k,catalog[k]?.[0]||k,'control')).join(''))}
+const options=(id,arr)=>'<select data-pref="'+id+'">'+arr.map(([v,label])=>'<option value="'+v+'" '+(cfg[id]===v?'selected':'')+'>'+label+'</option>').join('')+'</select>';
+function act(k){if(spaceAction(k))return;
+ if(k==='close')return dialog.close();
+ if(k==='input')return list('المصادر',inputs);
+ if(k==='apps')return list('كل التطبيقات',[...primary,'music','folder','photo','care','sun','tv','tools']);
+ if(k==='media')return list('الوسائط',['video','music','folder','photo']);
+ if(k==='tools')return list('إعدادات التلفزيون',['moon','care','صورة وصوت','الشبكة','القنوات','الريموت','عن النظام']);
+ if(k==='photo'||k==='moon')return prefs();
+ if(k==='test')return startSaver(true);
+ if(k==='pointer')return pointer(!cursor);
+ if(k==='home'){if(dialog.open)dialog.close();return choose(cfg.theme)}
+ if(k==='save')return startSaver(true);
+ if(k==='الريموت')return openBox(k,'<p>الأسهم للتنقل و Enter للاختيار. M للمؤشر و Y ليوتيوب و N لنتفلكس و S لشاشة التوقف. هذي اختصارات معاينة فقط.</p>');
+ if(k==='عن النظام')return openBox(k,'<p>ORBIT — Newal Edition<br>نموذج تصميم محلي لتلفزيون Newal HDR-3216.</p>');
+ openBox(catalog[k]?.[0]||(k==='video'?'الفيديو':k),'<p>'+(catalog[k]?.[2]||'هذه معاينة للتصميم. التشغيل الفعلي يحتاج ربطاً بخدمات الشاشة الأصلية.')+'</p>')
+}
+dialog.onchange=e=>changePref(e);
+dialog.onclose=()=>{if(!dialog.open){clearTimeout(healthTimer);restoreFocus();idle()}};
+function idle(){clearTimeout(timer);if(!paused&&!document.hidden&&cfg.delay&&!dialog.open&&saver.hidden)timer=setTimeout(()=>startSaver(false),cfg.delay*1000)}
+function pointer(on){queueMicrotask(drawRing);
+ cursor=on;$('arrow').hidden=!on;$('pad').querySelector('[data-do=pointer]').setAttribute('aria-pressed',String(on));
+ scene.querySelectorAll('.over').forEach(b=>b.classList.remove('over'));
+ if(on){let t=scene.contains(document.activeElement)?document.activeElement:scene.querySelector('button');const r=t.getBoundingClientRect(),s=screenBox.getBoundingClientRect();x=(r.left+r.width/2-s.left)/s.width;y=(r.top+r.height/2-s.top)/s.height;move(0,0)}
+}
+function move(dx,dy){
+ x=Math.min(.98,Math.max(.01,x+dx));y=Math.min(.97,Math.max(.01,y+dy));$('arrow').style.cssText='left:'+x*100+'%;top:'+y*100+'%';
+ const r=screenBox.getBoundingClientRect();last=document.elementFromPoint(r.x+r.width*x,r.y+r.height*y)?.closest('#scene button');scene.querySelectorAll('.over').forEach(b=>b.classList.remove('over'));if(last)last.classList.add('over')
+}
+setUi();
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await screenBox.requestFullscreen()}catch{openBox('ملء الشاشة','<p>يمكنك استخدام F11 بالمتصفح.</p>')}};
+document.addEventListener('click',e=>{if(!saver.hidden){wake();return}idle();const b=e.target.closest('button[data-do]');if(!b)return;const k=b.dataset.do;if(k.startsWith('theme'))choose(+k.slice(-1));else act(k)});
+document.addEventListener('pointermove',()=>{if(saver.hidden)idle()});
+document.addEventListener('keydown',e=>{
+ if(!saver.hidden){e.preventDefault();if(e.repeat)return;if(e.key==='ArrowLeft')skipFlight(1);else if(e.key==='ArrowRight')skipFlight(-1);else if(e.key.toLowerCase()==='i'){quiet=!quiet;Array.from(saver.children).forEach(el=>el.classList.toggle('clean',quiet))}else wake();return}
+ if(e.target.tagName==='SELECT'&&e.key!=='Escape'){if(onTV&&changeSelect(e))return;
+ if(e.key==='Enter'||e.key==='ArrowLeft'||e.key==='ArrowRight'){
+ e.preventDefault();let fields=[...dialog.querySelectorAll('select,button')];fields[(fields.indexOf(e.target)+(e.key==='ArrowRight'?fields.length-1:1))%fields.length].focus()
+ }return}
+ idle();const k=e.key.toLowerCase();
+ if(k==='escape'||k==='backspace'){e.preventDefault();if(dialog.open)dialog.close();else if(cursor)pointer(false);else if(document.fullscreenElement)document.exitFullscreen();else choose(cfg.theme);return}
+ if(!dialog.open&&!e.ctrlKey&&!e.metaKey){let op={'[':'prev',']':'next',i:'aboutShot',g:'album'}[k];if(op)return act(op)}
+ const quick={m:'pointer',y:'yt',n:'nf',s:'save',h:'home',f:'full'}[k];
+ if(!dialog.open&&quick&&!e.ctrlKey&&!e.metaKey){if(e.repeat)return;return quick==='full'?$('full').click():act(quick)}
+ if(cursor&&k==='enter'){e.preventDefault();if(last)last.click();return}
+ const dir={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];if(!dir)return;e.preventDefault();
+ lastNav=performance.now();const [dx,dy]=dir;
+ if(cursor){const d=cfg.mouse?.045:.019;move(dx*d,dy*d*16/9);return}
+ const root=dialog.open?dialog:scene,{arr,positions}=focusMap(root),active=document.activeElement;
+ if(!positions.has(active)){if(arr.length)arr[0].focus();return}
+ const [cx,cy]=positions.get(active);let score=Infinity,next;
+ for(const b of arr){const [a,c]=positions.get(b),along=dx*(a-cx)+dy*(c-cy),across=Math.abs(dy*(a-cx)+dx*(c-cy));if(along<2)continue;
+ const cost=along+across*1.7;if(cost<score){score=cost;next=b}}
+ if(next)next.focus({preventScroll:root===scene})
+});
+function drawRing(){
+ const b=document.activeElement;
+ if(!b||!scene.contains(b)||b.tagName!=='BUTTON'||dialog.open||!saver.hidden||cursor||paused){console.info('MSOS_RING off');return}
+ const r=b.getBoundingClientRect(),scale=devicePixelRatio;
+ console.info('MSOS_RING '+[r.left,r.top,r.right,r.bottom].map(v=>Math.round(v*scale)).join(' '));
+}
+document.addEventListener('focusin',drawRing);
+document.addEventListener('focusout',()=>{if(!document.activeElement||document.activeElement===document.body)console.info('MSOS_RING off')});
+new MutationObserver(drawRing).observe(saver,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(drawRing).observe(dialog,{attributes:true,attributeFilter:['open']});
+window.addEventListener('resize',drawRing);
+observeGrid();startCenter();choose();rotate();initLive();
+</script></html>
